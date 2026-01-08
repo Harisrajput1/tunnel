@@ -9,9 +9,8 @@
 
 # --- Configuration ---
 # You can change these values to match your remote server details.
-REMOTE_HOST="tunnel.voidhost.pro"
-REMOTE_USER="root"
-SSH_PORT="65535"
+REMOTE_HOST="92.113.148.112"
+REMOTE_USER="admin"
 
 # --- Colors and Emojis ---
 # Making the output vibrant and clear!
@@ -83,7 +82,7 @@ case "$1" in
         # -o ServerAliveInterval=60: Keeps the connection from timing out.
         nohup ssh -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 \
             -N -R ${REMOTE_PORT}:localhost:${LOCAL_PORT} \
-            ${REMOTE_USER}@${REMOTE_HOST} -p ${SSH_PORT} &> /tmp/tunnel_${REMOTE_PORT}.log &
+            ${REMOTE_USER}@${REMOTE_HOST} &> /tmp/tunnel_${REMOTE_PORT}.log &
 
         PID=$!
         
